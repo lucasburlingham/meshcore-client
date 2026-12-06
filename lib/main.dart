@@ -6,7 +6,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+
 import 'l10n/app_localizations.dart';
+
 import 'package:provider/provider.dart';
 
 import 'screens/chrome_required_screen.dart';
@@ -35,6 +37,8 @@ import 'services/ui_view_state_service.dart';
 import 'services/timeout_prediction_service.dart';
 import 'services/observer_config_service.dart';
 import 'services/block_service.dart';
+import 'services/pq_service.dart';
+import 'storage/pq_key_store.dart';
 import 'services/window_geometry_service.dart';
 import 'services/store_consolidation_service.dart';
 import 'services/stale_history_sweep.dart';
@@ -126,6 +130,7 @@ void main() async {
   final uiViewStateService = UiViewStateService();
   final timeoutPredictionService = TimeoutPredictionService(storage);
   final blockService = BlockService();
+  final pqService = PqService(await PqKeyStore.open());
 
   // Load settings
   await appSettingsService.loadSettings();
@@ -158,6 +163,7 @@ void main() async {
   await uiViewStateService.initialize();
   await timeoutPredictionService.initialize();
   await blockService.load();
+  await pqService.load();
 
   // Regional radio presets (#728): the last good copy, or the one bundled with
   // the app. The picker refreshes it from config-profiles when opened.
@@ -176,6 +182,7 @@ void main() async {
     backgroundService: backgroundService,
     timeoutPredictionService: timeoutPredictionService,
     blockService: blockService,
+    pqService: pqService,
   );
 
   await connector.loadContactCache();
@@ -203,6 +210,7 @@ void main() async {
       uiViewStateService: uiViewStateService,
       timeoutPredictionService: timeoutPredictionService,
       blockService: blockService,
+      pqService: pqService,
       radioPresetService: radioPresetService,
     ),
   );
@@ -314,6 +322,7 @@ class MeshCoreApp extends StatelessWidget {
   final UiViewStateService uiViewStateService;
   final TimeoutPredictionService timeoutPredictionService;
   final BlockService blockService;
+  final PqService pqService;
   final RadioPresetService radioPresetService;
 
   const MeshCoreApp({
@@ -333,6 +342,7 @@ class MeshCoreApp extends StatelessWidget {
     required this.uiViewStateService,
     required this.timeoutPredictionService,
     required this.blockService,
+    required this.pqService,
     required this.radioPresetService,
   });
 
@@ -361,6 +371,7 @@ class MeshCoreApp extends StatelessWidget {
         Provider.value(value: mapTileCacheService),
         ChangeNotifierProvider.value(value: timeoutPredictionService),
         ChangeNotifierProvider.value(value: blockService),
+        ChangeNotifierProvider.value(value: pqService),
         ChangeNotifierProvider.value(value: radioPresetService),
         ChangeNotifierProvider(create: (_) => ObserverConfigService(connector)),
         ChangeNotifierProvider(create: (_) => RegionScopeBannerService()),

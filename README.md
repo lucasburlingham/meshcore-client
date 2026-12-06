@@ -38,6 +38,7 @@ Offband MeshCore is a cross-platform mobile application for communicating with M
 - **Contact Groups**: Create custom groups to organize your mesh network contacts
 - **Message Reactions**: React to messages with emoji responses
 - **Message Replies**: Thread conversations with inline reply functionality
+- **Post-Quantum Message Encryption**: Optional in-app, in-transit encryption per contact (see [below](#in-app-encryption))
 
 ### Mesh Network
 
@@ -77,7 +78,23 @@ Offband MeshCore is a cross-platform mobile application for communicating with M
 - **State Management**: Provider pattern with ChangeNotifier
 - **BLE Protocol**: Nordic UART Service (NUS) over Bluetooth Low Energy
 - **Storage**: Local SQLite database for messages and contact data
-- **Encryption**: End-to-end encryption for private messages using the MeshCore protocol
+- **Encryption**: End-to-end encryption for private messages using the MeshCore protocol, plus optional in-app post-quantum encryption (see [In-App Encryption](#in-app-encryption))
+
+### In-App Encryption
+
+Type plaintext, send ciphertext. Open **Settings → Encryption** to manage keys, SSH-style:
+
+- **My key pair**: an ML-KEM-768 (FIPS 203) key pair is created on first launch. Copy your public key (`mlkem768-pub ...`) to share it; view/copy the private key (`mlkem768-seed ...`), import one by pasting it or loading a file, or generate a new pair.
+- **Contact keys**: tap a contact to paste or load from file their public key, edit it, or remove it. Keys live in a local SQLite database (`pq_keys.sqlite`) next to the app's other data, keyed by contact.
+- Once a contact has a key, messages to them are encrypted automatically and incoming messages from them are decrypted in place, showing plaintext in the chat. Contacts without a key behave as before. Encryption is in transit only: history is stored as plaintext.
+
+How it works:
+
+1. The first message to a contact encapsulates a secret to their ML-KEM-768 public key and sends the KEM ciphertext in-band as a short burst of hidden `PQK1:` messages (~12; one time per contact, never shown in chat). Each direction has its own secret.
+2. Every message is `PQ1:` + base64 of `salt (8 B) || AES-256-GCM(ciphertext + 16 B tag)`. The key and nonce are derived with HKDF-SHA256 from the secret and the message salt.
+3. The salt is derived from the secret and plaintext so retries produce identical text (MeshCore predicts delivery ACKs from the exact bytes).
+
+Limitations: encryption overhead cuts the plaintext limit to ~90 bytes per message, both sides must have each other's public key, and if you regenerate your key pair, contacts must update your public key. If a message cannot be decrypted it shows as "Encrypted message (no matching key)"; use **Resend key** on the contact if the other side lost the key offer. Public keys should be exchanged over a trusted channel; compare fingerprints.
 
 ### Platform Support
 
@@ -103,7 +120,8 @@ Offband MeshCore is a cross-platform mobile application for communicating with M
 | latlong2 | Geographic coordinate handling |
 | flutter_local_notifications | Background notification support |
 | smaz | Message compression |
-| pointycastle | Cryptographic operations |
+| pointycastle | Cryptographic operations (AES-GCM) |
+| pqcrypto | Pure-Dart ML-KEM-768 (post-quantum key encapsulation) |
 | intl | Internationalization and date formatting |
 
 ## Getting Started

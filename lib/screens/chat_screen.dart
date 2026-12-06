@@ -26,6 +26,7 @@ import '../models/message.dart';
 import '../models/app_settings.dart';
 import '../models/path_history.dart';
 import '../models/translation_support.dart';
+import '../services/pq_service.dart';
 import '../services/app_settings_service.dart';
 import '../services/block_service.dart';
 import '../services/chat_text_scale_service.dart';
@@ -596,8 +597,9 @@ class _ChatScreenState extends State<ChatScreen> {
     if (context.watch<BlockService>().isBlocked(widget.contact.publicKeyHex)) {
       return _buildBlockedBar();
     }
-    final maxBytes = maxContactMessageBytes(
-      maxFrameBytes: connector.effectiveMaxFrameSize,
+    final maxBytes = context.watch<PqService>().maxPlaintextBytes(
+      widget.contact.publicKeyHex,
+      maxContactMessageBytes(maxFrameBytes: connector.effectiveMaxFrameSize),
     );
     final colorScheme = Theme.of(context).colorScheme;
     final settings = context.watch<AppSettingsService>().settings;
@@ -841,7 +843,14 @@ class _ChatScreenState extends State<ChatScreen> {
     if (utf8.encode(outboundText).length > maxBytes) {
       showDismissibleSnackBar(
         context,
-        content: Text(context.l10n.chat_messageTooLong(maxBytes)),
+        content: Text(
+          context.l10n.chat_messageTooLong(
+            context.read<PqService>().maxPlaintextBytes(
+              widget.contact.publicKeyHex,
+              maxBytes,
+            ),
+          ),
+        ),
       );
       return;
     }
@@ -1749,7 +1758,9 @@ class _MessageBubble extends StatelessWidget {
     const bodyFontSize = 14.0;
     // Do not strip room-server author bytes here: the parser stores them in
     // fourByteRoomContactKey, so message.text is safe to render as-is.
-    final messageText = message.text;
+    final messageText = PqService.isEncrypted(message.text)
+        ? '\u{1F512} Encrypted message (no matching key)'
+        : message.text;
     final translatedDisplayText =
         message.translatedText != null &&
             message.translatedText!.trim().isNotEmpty

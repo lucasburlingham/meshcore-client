@@ -28,6 +28,7 @@ import 'settings/debug_logs_view.dart';
 import 'settings/message_settings_view.dart';
 import 'settings/observer_settings_view.dart';
 import 'settings/blocked_view.dart';
+import 'settings/encryption_view.dart';
 import 'settings/badge_battery_view.dart';
 import 'settings/badge_screen_view.dart';
 import 'settings/indicators_view.dart';
@@ -199,6 +200,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         subtitle: l10n.settings_contactSettingsSubtitle,
         builder: _contactsPane,
       ),
+      const SettingsCategory(
+        icon: Icons.enhanced_encryption_outlined,
+        title: 'Encryption',
+        subtitle: 'Post-quantum keys for contacts',
+        builder: _encryptionPane,
+      ),
       SettingsCategory(
         icon: Icons.block,
         title: l10n.block_settingsTitle,
@@ -358,6 +365,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _observerPane(BuildContext context) => const ObserverSettingsView();
 
   Widget _blockedPane(BuildContext context) => const BlockedView();
+
+  static Widget _encryptionPane(BuildContext context) => const EncryptionView();
 
   Widget _radioRangePane(BuildContext context) {
     final l10n = context.l10n;

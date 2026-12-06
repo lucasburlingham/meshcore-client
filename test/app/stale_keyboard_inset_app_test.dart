@@ -10,6 +10,8 @@ import 'package:meshcore_open/main.dart';
 import 'package:meshcore_open/services/app_debug_log_service.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/services/ble_debug_log_service.dart';
+import 'package:meshcore_open/services/pq_service.dart';
+import 'package:meshcore_open/storage/pq_key_store_stub.dart';
 import 'package:meshcore_open/services/block_service.dart';
 import 'package:meshcore_open/services/chat_text_scale_service.dart';
 import 'package:meshcore_open/services/map_tile_cache_service.dart';
@@ -69,6 +71,7 @@ Future<void> _pumpApp(WidgetTester tester) async {
       uiViewStateService: UiViewStateService(),
       timeoutPredictionService: TimeoutPredictionService(storage),
       blockService: BlockService(),
+      pqService: PqService(MemoryPqKeyStore()),
       radioPresetService: RadioPresetService(),
     ),
   );

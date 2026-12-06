@@ -41,6 +41,7 @@ import '../services/path_history_service.dart';
 import '../services/mesh_topology_service.dart';
 import '../services/app_settings_service.dart';
 import '../services/block_service.dart';
+import '../services/pq_service.dart';
 import '../services/background_service.dart';
 import '../services/timeout_prediction_service.dart';
 import '../services/translation_service.dart';
@@ -863,6 +864,8 @@ class MeshCoreConnector extends ChangeNotifier {
   MeshTopologyService? _topologyService;
   AppSettingsService? _appSettingsService;
   BlockService? _blockService;
+  PqService? _pqService;
+  final Set<String> _pqOfferInFlight = {};
   BackgroundService? _backgroundService;
   final NotificationService _notificationService = NotificationService();
   BleDebugLogService? _bleDebugLogService;
@@ -3156,7 +3159,9 @@ class MeshCoreConnector extends ChangeNotifier {
     BackgroundService? backgroundService,
     TimeoutPredictionService? timeoutPredictionService,
     BlockService? blockService,
+    PqService? pqService,
   }) {
+    _pqService = pqService;
     _retryService = retryService;
     _pathHistoryService = pathHistoryService;
     _topologyService = topologyService;
@@ -3370,6 +3375,7 @@ class MeshCoreConnector extends ChangeNotifier {
     try {
       await _waitForRadioQuiet(lastInboundRxTime: _lastContactMsgRxTime);
       final outboundText = prepareContactOutboundText(contact, text);
+      await _sendPqOffer(contact);
       await sendFrame(
         buildSendTextMsgFrame(
           contact.publicKey,
@@ -6336,6 +6342,7 @@ class MeshCoreConnector extends ChangeNotifier {
         await _retryService!.sendMessageWithRetry(contact: contact, text: text);
       } else {
         final outboundText = prepareContactOutboundText(contact, text);
+        await _sendPqOffer(contact);
         await sendFrame(buildSendTextMsgFrame(contact.publicKey, outboundText));
       }
       return;
@@ -6364,6 +6371,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _addMessage(contact.publicKeyHex, message);
       notifyListeners();
       final outboundText = prepareContactOutboundText(contact, text);
+      await _sendPqOffer(contact);
       await sendFrame(buildSendTextMsgFrame(contact.publicKey, outboundText));
     }
   }
@@ -10868,6 +10876,24 @@ class MeshCoreConnector extends ChangeNotifier {
         return;
       }
 
+      // Post-quantum encryption: key offers are consumed silently and
+      // encrypted messages are decrypted in place with the sender's key.
+      final pq = _pqService;
+      if (pq != null && !message.isOutgoing) {
+        if (PqService.isOffer(message.text)) {
+          final senderKey = message.senderKeyHex;
+          if (await pq.handleOfferChunk(senderKey, message.text)) {
+            await _redecryptPqMessages(senderKey);
+          }
+          _handleQueuedMessageReceived();
+          return;
+        }
+        if (PqService.isEncrypted(message.text)) {
+          final plain = pq.decrypt(message.senderKeyHex, message.text);
+          if (plain != null) message = message.copyWith(text: plain);
+        }
+      }
+
       final contact = _contacts.cast<Contact?>().firstWhere(
         (c) => c?.publicKeyHex == message!.senderKeyHex,
         orElse: () => null,
@@ -10933,7 +10959,9 @@ class MeshCoreConnector extends ChangeNotifier {
                     : msg.text.trim();
                 await _notificationService.showMessageNotification(
                   contactName: c?.name ?? 'Unknown',
-                  message: resolvedText,
+                  message: PqService.isEncrypted(resolvedText)
+                      ? 'Encrypted message'
+                      : resolvedText,
                   contactId: msg.senderKeyHex,
                   badgeCount: getTotalUnreadCount(),
                 );
@@ -10947,7 +10975,9 @@ class MeshCoreConnector extends ChangeNotifier {
                     : msg.text.trim();
                 await _notificationService.showMessageNotification(
                   contactName: c?.name ?? 'Unknown Room',
-                  message: resolvedText,
+                  message: PqService.isEncrypted(resolvedText)
+                      ? 'Encrypted message'
+                      : resolvedText,
                   contactId: msg.senderKeyHex,
                   badgeCount: getTotalUnreadCount(),
                 );
@@ -11190,6 +11220,53 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Prepares contact outbound text by applying SMAZ encoding if enabled.
   /// This should be used to transform text before computing ACK hashes.
   String prepareContactOutboundText(Contact contact, String text) {
+    final transformed = _applyContactTextTransforms(contact, text);
+    return _pqService?.encryptFor(contact.publicKeyHex, transformed) ??
+        transformed;
+  }
+
+  /// Sends the key offer a contact needs to read our encrypted messages, if
+  /// one is still pending. Hidden from the chat thread.
+  Future<void> _sendPqOffer(Contact contact) async {
+    final pq = _pqService;
+    if (pq == null) return;
+    final key = contact.publicKeyHex;
+    if (!_pqOfferInFlight.add(key)) return;
+    try {
+      final chunks = pq.pendingOfferChunks(key);
+      if (chunks.isEmpty) return;
+      for (final chunk in chunks) {
+        await sendFrame(buildSendTextMsgFrame(contact.publicKey, chunk));
+        await Future<void>.delayed(const Duration(milliseconds: 1500));
+      }
+      await pq.markOfferSent(key);
+    } finally {
+      _pqOfferInFlight.remove(key);
+    }
+  }
+
+  /// Decrypts messages that arrived before the sender's key offer completed.
+  Future<void> _redecryptPqMessages(String contactKey) async {
+    final pq = _pqService;
+    final messages = _conversations[contactKey];
+    if (pq == null || messages == null) return;
+    var changed = false;
+    for (var i = 0; i < messages.length; i++) {
+      final m = messages[i];
+      if (m.isOutgoing || !PqService.isEncrypted(m.text)) continue;
+      final plain = pq.decrypt(contactKey, m.text);
+      if (plain != null) {
+        messages[i] = m.copyWith(text: plain);
+        changed = true;
+      }
+    }
+    if (changed) {
+      await _messageStore.saveMessages(contactKey, messages);
+      notifyListeners();
+    }
+  }
+
+  String _applyContactTextTransforms(Contact contact, String text) {
     final trimmed = text.trim();
     final isStructuredPayload =
         trimmed.startsWith('g:') ||
