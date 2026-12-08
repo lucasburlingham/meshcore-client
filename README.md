@@ -94,7 +94,7 @@ How it works:
 2. Every message is `PQ1:` + base64 of `salt (8 B) || AES-256-GCM(ciphertext + 16 B tag)`. The key and nonce are derived with HKDF-SHA256 from the secret and the message salt.
 3. The salt is derived from the secret and plaintext so retries produce identical text (MeshCore predicts delivery ACKs from the exact bytes).
 
-Limitations: encryption overhead cuts the plaintext limit to ~90 bytes per message, both sides must have each other's public key, and if you regenerate your key pair, contacts must update your public key. If a message cannot be decrypted it shows as "Encrypted message (no matching key)"; use **Resend key** on the contact if the other side lost the key offer. Public keys should be exchanged over a trusted channel; compare fingerprints.
+Limitations: encryption overhead cuts the plaintext limit to ~90 bytes per message, both sides must have each other's public key, and if you regenerate your key pair, contacts must update your public key. Encryption UI strings are currently English-only. If a message cannot be decrypted it shows as "Encrypted message (no matching key)"; use **Resend key** on the contact if the other side lost the key offer. Public keys should be exchanged over a trusted channel; compare fingerprints.
 
 ### Platform Support
 
@@ -147,7 +147,13 @@ Limitations: encryption overhead cuts the plaintext limit to ~90 bytes per messa
    flutter pub get
    ```
 
-3. **Run the app**
+3. **Generate database code**
+
+   ```bash
+   dart run build_runner build
+   ```
+
+4. **Run the app**
 
    ```bash
    flutter run
@@ -252,6 +258,42 @@ This is an open-source project. Contributions are welcome!
 - Use Material 3 design components
 - Write clear commit messages
 - Test on both Android and iOS before submitting PRs
+
+### Testing Post-Quantum Encryption
+
+After installing dependencies and generating database code, run the focused checks and regression suite:
+
+```bash
+flutter analyze
+flutter test test/services/pq_crypto_test.dart test/services/pq_service_test.dart
+flutter test test/app/stale_keyboard_inset_app_test.dart
+flutter test
+```
+
+For manual Android testing, run `flutter run -d <android-device-id>` on two phones. Pair each phone with its own MeshCore radio, ensure the radios can reach each other, and add each phone as a contact on the other.
+
+**Key management (Settings → Encryption)**
+
+1. Verify that a fingerprint and public key (`mlkem768-pub ...`) are shown. Copy and paste the public key to check it.
+2. Show and copy the private key (`mlkem768-seed ...`), then hide it.
+3. Generate a new key pair and confirm that the fingerprint changes. Import the old private key and confirm that the original fingerprint returns.
+4. Try importing invalid text such as `hello`; verify that "Not a valid key" appears. Also test loading a key from a file.
+
+**Per-contact keys and messaging**
+
+1. On phone A, open **Settings → Encryption**, select B's contact, and save B's public key. Verify the lock icon and fingerprint appear. Repeat on B with A's public key.
+2. Send a message from A to B and reply from B. Both chats should show plaintext, not `PQ1:...`, and neither should show `PQK1:` messages.
+3. Verify that a message over the approximately 90-byte plaintext limit shows a warning. Confirm that delivery acknowledgements and retries still work.
+
+**Failure and recovery**
+
+- **Wrong key:** save a different valid key for B on A and send a message. B should show "Encrypted message (no matching key)".
+- **Recovery:** correct B's key on A and tap **Resend key** on B's contact. B should decrypt new messages and earlier messages in place once the key offer arrives.
+- **No key:** remove B's key on A and send a message. It should be sent and displayed as plaintext.
+- **Regenerate:** generate a new key pair on B. A's messages to B should remain unreadable until A receives B's new public key.
+- **Restart:** close and reopen the app; keys and contact settings should persist and encrypted chats should still work.
+
+If raw frame capture is available, use the BLE debug log to check that outbound encrypted texts start with `PQ1:` or `PQK1:` and do not contain plaintext.
 
 ### Code Style
 
