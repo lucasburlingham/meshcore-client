@@ -292,7 +292,7 @@ https://creativecommons.org/licenses/by/4.0/
       '''
 Regional radio presets are MeshCore's suggested settings, maintained by Liam
 Cottle for MeshCore and published at https://api.meshcore.nz/api/v1/config.
-Offband mirrors them unmodified in OffbandMesh/config-profiles and adds its
+SecondLayer mirrors them unmodified in OffbandMesh/config-profiles and adds its
 own regional presets alongside.
 
 MeshCore: https://github.com/meshcore-dev/MeshCore
@@ -380,7 +380,7 @@ class MeshCoreApp extends StatelessWidget {
       child: Consumer<AppSettingsService>(
         builder: (context, settingsService, child) {
           return MaterialApp(
-            title: 'Offband MeshCore',
+            title: 'SecondLayer MeshCore',
             navigatorKey: _navigatorKey,
             scaffoldMessengerKey: _messengerKey,
             debugShowCheckedModeBanner: false,

@@ -159,7 +159,7 @@ class OffbandDatabase extends _$OffbandDatabase {
     return getApplicationSupportDirectory();
   }
 
-  static const String _pinnedFolder = 'Offband MeshCore';
+  static const String _pinnedFolder = 'SecondLayer MeshCore';
 
   /// Absolute path of the pinned database file drift opens. #367.
   static Future<String> pinnedDatabasePath() async {

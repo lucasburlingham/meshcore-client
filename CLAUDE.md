@@ -16,6 +16,12 @@
 # Build Android APK
 ~/flutter/bin/flutter build apk
 
+# Build smaller Android APKs per architecture
+~/flutter/bin/flutter build apk --release --split-per-abi
+
+# Build Android App Bundle for Google Play
+~/flutter/bin/flutter build appbundle --release
+
 # Build iOS
 ~/flutter/bin/flutter build ios
 

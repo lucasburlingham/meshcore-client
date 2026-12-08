@@ -8642,7 +8642,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _selfLatitude = status.latitude;
       _selfLongitude = status.longitude;
     }
-    _appDebugLogService?.info('Offband GPS: $text', tag: 'GPS');
+    _appDebugLogService?.info('SecondLayer GPS: $text', tag: 'GPS');
     if (completer != null && !completer.isCompleted) {
       completer.complete(status);
     }
@@ -9282,7 +9282,7 @@ class MeshCoreConnector extends ChangeNotifier {
   /// (`MAX_BLOCKED_KEYS`); local stays authoritative, surface it for the UI.
   void _handleOffbandBlockReply(OffbandBlockReply reply) {
     _appDebugLogService?.info(
-      'Offband block reply: sub=${reply.sub} ok=${reply.ok}',
+      'SecondLayer block reply: sub=${reply.sub} ok=${reply.ok}',
       tag: 'Block',
     );
     if (reply.sub == offbandBlockAdd &&
@@ -10066,7 +10066,7 @@ class MeshCoreConnector extends ChangeNotifier {
     // identical to a bug. Log the raw inputs so "the toggle didn't appear" can
     // be told apart from "this radio says it can't". (#304)
     _appDebugLogService?.info(
-      'Offband caps=0x${(_offbandCaps ?? 0).toRadixString(16).padLeft(2, '0')} '
+      'SecondLayer caps=0x${(_offbandCaps ?? 0).toRadixString(16).padLeft(2, '0')} '
       'caps2=${_offbandCaps2 == null ? 'absent' : '0x${_offbandCaps2!.toRadixString(16).padLeft(2, '0')}'} '
       'verCode=${_firmwareVerCode ?? 0} frameLen=${frame.length} '
       'femLnaByte=${_femLnaEnabled == null ? 'absent' : (_femLnaEnabled! ? '1' : '0')} '

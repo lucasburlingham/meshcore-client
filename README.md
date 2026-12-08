@@ -167,6 +167,32 @@ Limitations: encryption overhead cuts the plaintext limit to ~90 bytes per messa
 flutter build apk --release
 ```
 
+For smaller downloads, build one APK per CPU architecture:
+
+```bash
+flutter build apk --release --split-per-abi
+```
+
+The APKs are in `build/app/outputs/flutter-apk/`; distribute the matching
+`arm64-v8a`, `armeabi-v7a`, or `x86_64` APK for each device. For Google Play,
+build an Android App Bundle instead so Play can deliver device-specific APKs:
+
+```bash
+flutter build appbundle --release
+```
+
+To investigate Dart code size for one architecture:
+
+```bash
+flutter build apk --release --target-platform android-arm64 --analyze-size
+```
+
+A 128 MiB universal APK measured in December 2026 contained approximately
+20 MiB of llama/ggml libraries and 13 MiB of QR scanner libraries across all
+architectures. Removing or replacing these dependencies could reduce size, but
+would affect on-device translation or QR scanning respectively. Sizes vary
+between builds, and savings overlap with ABI splitting.
+
 **iOS:**
 
 ```bash

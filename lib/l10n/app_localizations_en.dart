@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Offband MeshCore';
+  String get appTitle => 'SecondLayer MeshCore';
 
   @override
   String get nav_contacts => 'Contacts';
@@ -121,7 +121,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get common_interval => 'Interval';
 
   @override
-  String get scanner_title => 'Offband MeshCore';
+  String get scanner_title => 'SecondLayer MeshCore';
 
   @override
   String get connectionChoiceUsbLabel => 'USB';
@@ -981,7 +981,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String settings_aboutVersion(String version) {
-    return 'Offband MeshCore v$version';
+    return 'SecondLayer MeshCore v$version';
   }
 
   @override
@@ -990,13 +990,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_aboutDescription =>
-      'Offband MeshCore is an open-source client for MeshCore LoRa mesh networking devices.';
+      'SecondLayer MeshCore is an open-source client for MeshCore LoRa mesh networking devices.';
 
   @override
   String get settings_aboutLicenses => 'View licenses';
 
   @override
-  String get settings_aboutWebsite => 'Offband website';
+  String get settings_aboutWebsite => 'SecondLayer website';
 
   @override
   String get settings_aboutPlayStore => 'Google Play';
@@ -1005,18 +1005,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_aboutDonate => 'Donate or sponsor';
 
   @override
-  String get sponsorPrompt_title => 'Support Offband';
+  String get sponsorPrompt_title => 'Support SecondLayer';
 
   @override
   String get sponsorPrompt_body =>
-      'Offband MeshCore is free, open source, and built by an independent developer. If it\'s useful to you, sponsoring helps keep it maintained and improving. Thank you for using it.';
+      'SecondLayer MeshCore is free, open source, and built by an independent developer. If it\'s useful to you, sponsoring helps keep it maintained and improving. Thank you for using it.';
 
   @override
   String get sponsorPrompt_sponsor => 'Sponsor';
 
   @override
   String get sponsorPrompt_anytime =>
-      'You can support Offband anytime from About in Settings, or at offband.org/donate.';
+      'You can support SecondLayer anytime from About in Settings, or at offband.org/donate.';
 
   @override
   String get sponsorPrompt_notNow => 'Not now';
@@ -1058,7 +1058,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_infoModel => 'Model';
 
   @override
-  String get settings_infoOffbandCaps => 'Offband capabilities';
+  String get settings_infoOffbandCaps => 'SecondLayer capabilities';
 
   @override
   String get settings_infoBattery => 'Battery';
@@ -1092,7 +1092,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_presetSourceMeshCore => 'MeshCore';
 
   @override
-  String get settings_presetSourceOffband => 'Offband';
+  String get settings_presetSourceOffband => 'SecondLayer';
 
   @override
   String get settings_presetsRefresh => 'Update presets';
@@ -2184,7 +2184,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get debugLog_downloadLog => 'Download logs';
 
   @override
-  String get debugLog_shareSubject => 'Offband MeshCore logs';
+  String get debugLog_shareSubject => 'SecondLayer MeshCore logs';
 
   @override
   String get debugLog_logSaved => 'Log saved';
@@ -2283,11 +2283,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendLogs_failedRefused =>
-      'Offband refused the upload. Update the app and try again.';
+      'SecondLayer refused the upload. Update the app and try again.';
 
   @override
   String get sendLogs_failedServer =>
-      'Offband couldn\'t store the logs right now. Try again later.';
+      'SecondLayer couldn\'t store the logs right now. Try again later.';
 
   @override
   String get sendLogs_failedPrepare => 'Couldn\'t gather the logs.';
@@ -2296,13 +2296,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendLogs_noLogs => 'There are no logs to send yet.';
 
   @override
-  String get failureOffer_crashed => 'Offband crashed last time.';
+  String get failureOffer_crashed => 'SecondLayer crashed last time.';
 
   @override
-  String get failureOffer_anr => 'Offband stopped responding last time.';
+  String get failureOffer_anr => 'SecondLayer stopped responding last time.';
 
   @override
-  String get failureOffer_exited => 'Offband closed unexpectedly last time.';
+  String get failureOffer_exited =>
+      'SecondLayer closed unexpectedly last time.';
 
   @override
   String get failureOffer_body =>

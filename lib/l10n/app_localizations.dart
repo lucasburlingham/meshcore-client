@@ -94,7 +94,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Offband MeshCore'**
+  /// **'SecondLayer MeshCore'**
   String get appTitle;
 
   /// No description provided for @nav_contacts.
@@ -310,7 +310,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanner_title.
   ///
   /// In en, this message translates to:
-  /// **'Offband MeshCore'**
+  /// **'SecondLayer MeshCore'**
   String get scanner_title;
 
   /// No description provided for @connectionChoiceUsbLabel.
@@ -1738,7 +1738,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_aboutVersion.
   ///
   /// In en, this message translates to:
-  /// **'Offband MeshCore v{version}'**
+  /// **'SecondLayer MeshCore v{version}'**
   String settings_aboutVersion(String version);
 
   /// No description provided for @settings_aboutLegalese.
@@ -1750,7 +1750,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_aboutDescription.
   ///
   /// In en, this message translates to:
-  /// **'Offband MeshCore is an open-source client for MeshCore LoRa mesh networking devices.'**
+  /// **'SecondLayer MeshCore is an open-source client for MeshCore LoRa mesh networking devices.'**
   String get settings_aboutDescription;
 
   /// No description provided for @settings_aboutLicenses.
@@ -1762,7 +1762,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_aboutWebsite.
   ///
   /// In en, this message translates to:
-  /// **'Offband website'**
+  /// **'SecondLayer website'**
   String get settings_aboutWebsite;
 
   /// No description provided for @settings_aboutPlayStore.
@@ -1780,13 +1780,13 @@ abstract class AppLocalizations {
   /// No description provided for @sponsorPrompt_title.
   ///
   /// In en, this message translates to:
-  /// **'Support Offband'**
+  /// **'Support SecondLayer'**
   String get sponsorPrompt_title;
 
   /// No description provided for @sponsorPrompt_body.
   ///
   /// In en, this message translates to:
-  /// **'Offband MeshCore is free, open source, and built by an independent developer. If it\'s useful to you, sponsoring helps keep it maintained and improving. Thank you for using it.'**
+  /// **'SecondLayer MeshCore is free, open source, and built by an independent developer. If it\'s useful to you, sponsoring helps keep it maintained and improving. Thank you for using it.'**
   String get sponsorPrompt_body;
 
   /// No description provided for @sponsorPrompt_sponsor.
@@ -1798,7 +1798,7 @@ abstract class AppLocalizations {
   /// No description provided for @sponsorPrompt_anytime.
   ///
   /// In en, this message translates to:
-  /// **'You can support Offband anytime from About in Settings, or at offband.org/donate.'**
+  /// **'You can support SecondLayer anytime from About in Settings, or at offband.org/donate.'**
   String get sponsorPrompt_anytime;
 
   /// No description provided for @sponsorPrompt_notNow.
@@ -1876,7 +1876,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_infoOffbandCaps.
   ///
   /// In en, this message translates to:
-  /// **'Offband capabilities'**
+  /// **'SecondLayer capabilities'**
   String get settings_infoOffbandCaps;
 
   /// No description provided for @settings_infoBattery.
@@ -1942,7 +1942,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_presetSourceOffband.
   ///
   /// In en, this message translates to:
-  /// **'Offband'**
+  /// **'SecondLayer'**
   String get settings_presetSourceOffband;
 
   /// No description provided for @settings_presetsRefresh.
@@ -3832,7 +3832,7 @@ abstract class AppLocalizations {
   /// No description provided for @debugLog_shareSubject.
   ///
   /// In en, this message translates to:
-  /// **'Offband MeshCore logs'**
+  /// **'SecondLayer MeshCore logs'**
   String get debugLog_shareSubject;
 
   /// No description provided for @debugLog_logSaved.
@@ -4006,13 +4006,13 @@ abstract class AppLocalizations {
   /// No description provided for @sendLogs_failedRefused.
   ///
   /// In en, this message translates to:
-  /// **'Offband refused the upload. Update the app and try again.'**
+  /// **'SecondLayer refused the upload. Update the app and try again.'**
   String get sendLogs_failedRefused;
 
   /// No description provided for @sendLogs_failedServer.
   ///
   /// In en, this message translates to:
-  /// **'Offband couldn\'t store the logs right now. Try again later.'**
+  /// **'SecondLayer couldn\'t store the logs right now. Try again later.'**
   String get sendLogs_failedServer;
 
   /// No description provided for @sendLogs_failedPrepare.
@@ -4030,19 +4030,19 @@ abstract class AppLocalizations {
   /// No description provided for @failureOffer_crashed.
   ///
   /// In en, this message translates to:
-  /// **'Offband crashed last time.'**
+  /// **'SecondLayer crashed last time.'**
   String get failureOffer_crashed;
 
   /// No description provided for @failureOffer_anr.
   ///
   /// In en, this message translates to:
-  /// **'Offband stopped responding last time.'**
+  /// **'SecondLayer stopped responding last time.'**
   String get failureOffer_anr;
 
   /// No description provided for @failureOffer_exited.
   ///
   /// In en, this message translates to:
-  /// **'Offband closed unexpectedly last time.'**
+  /// **'SecondLayer closed unexpectedly last time.'**
   String get failureOffer_exited;
 
   /// No description provided for @failureOffer_body.

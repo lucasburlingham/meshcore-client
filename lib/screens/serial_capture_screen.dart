@@ -295,7 +295,7 @@ class _SerialCaptureScreenState extends State<SerialCaptureScreen> {
       await LogExport.shareFile(
         context,
         file,
-        subject: 'Offband serial capture',
+        subject: 'SecondLayer serial capture',
       );
     } on CaplogBusyException {
       if (mounted) {

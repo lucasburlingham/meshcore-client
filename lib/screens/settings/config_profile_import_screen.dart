@@ -33,7 +33,7 @@ class _ConfigProfileImportScreenState extends State<ConfigProfileImportScreen> {
   @override
   void initState() {
     super.initState();
-    _loadCatalog(kDefaultCatalogUrl, label: 'Offband catalog');
+    _loadCatalog(kDefaultCatalogUrl, label: 'SecondLayer catalog');
   }
 
   @override
