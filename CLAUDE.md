@@ -22,9 +22,6 @@
 # Build Android App Bundle for Google Play
 ~/flutter/bin/flutter build appbundle --release
 
-# Build iOS
-~/flutter/bin/flutter build ios
-
 # Build versioned web release (uses build_pipe)
 ~/flutter/bin/dart run build_pipe
 

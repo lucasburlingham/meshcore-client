@@ -20,7 +20,7 @@
 
 ## Build, Test, and Development Commands
 - `~/flutter/bin/flutter pub get` installs dependencies (or `flutter pub get` if Flutter is on PATH).
-- `~/flutter/bin/flutter run` launches the app; `~/flutter/bin/flutter build apk|ios` produces release builds.
+- `~/flutter/bin/flutter run` launches the app; `~/flutter/bin/flutter build apk` produces an Android release build.
 - `~/flutter/bin/flutter build apk --release --split-per-abi` builds smaller architecture-specific APKs; `~/flutter/bin/flutter build appbundle --release` builds a Google Play bundle. See [README](README.md#building-for-release) for size analysis and trade-offs.
 - `~/flutter/bin/flutter analyze` and `~/flutter/bin/flutter test` run linting and tests.
 

@@ -26,7 +26,7 @@ Offband MeshCore is a cross-platform mobile application for communicating with M
 
 - **Windows (x64):** download `OffbandMeshcore-*-win-x64.zip`, extract it anywhere, and run `offband_meshcore.exe`. The build is unsigned, so Windows SmartScreen will warn — click **More info → Run anyway**.
 - **Android:** download the `.apk` and install it (you may need to allow "install from unknown sources").
-- **iOS / macOS / Linux:** build from source for now — see [Getting Started](#getting-started).
+- **Linux:** build from source for now — see [Getting Started](#getting-started).
 
 ## Features
 
@@ -129,7 +129,7 @@ Limitations: encryption overhead cuts the plaintext limit to ~90 bytes per messa
 ### Prerequisites
 
 - Flutter SDK 3.38.5 or later
-- Android Studio / Xcode (for mobile development)
+- Android Studio (for Android development)
 - A MeshCore-compatible LoRa device
 
 ### Installation
@@ -164,22 +164,12 @@ Limitations: encryption overhead cuts the plaintext limit to ~90 bytes per messa
 **Android APK:**
 
 ```bash
-flutter build apk --release
-```
-
-For smaller downloads, build one APK per CPU architecture:
-
-```bash
-flutter build apk --release --split-per-abi
+flutter build apk --release --split-per-abi --analyze-size
 ```
 
 The APKs are in `build/app/outputs/flutter-apk/`; distribute the matching
 `arm64-v8a`, `armeabi-v7a`, or `x86_64` APK for each device. For Google Play,
 build an Android App Bundle instead so Play can deliver device-specific APKs:
-
-```bash
-flutter build appbundle --release
-```
 
 To investigate Dart code size for one architecture:
 
@@ -192,12 +182,6 @@ A 128 MiB universal APK measured in December 2026 contained approximately
 architectures. Removing or replacing these dependencies could reduce size, but
 would affect on-device translation or QR scanning respectively. Sizes vary
 between builds, and savings overlap with ABI splitting.
-
-**iOS:**
-
-```bash
-flutter build ios --release
-```
 
 ## Project Structure
 
